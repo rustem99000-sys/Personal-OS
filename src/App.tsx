@@ -1,0 +1,70 @@
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './features/auth/AuthContext';
+import { ProtectedRoute } from './features/auth/ProtectedRoute';
+import { ThemeProvider } from './features/theme/ThemeContext';
+import { isSupabaseConfigured } from './lib/supabase';
+import { ErrorBoundary } from './ui/ErrorBoundary';
+import { Spinner } from './ui/Spinner';
+import { ToastProvider } from './ui/Toast';
+import AppLayout from './routes/AppLayout';
+import DashboardPage from './routes/DashboardPage';
+import NotFoundPage from './routes/NotFoundPage';
+import PlaceholderPage from './routes/PlaceholderPage';
+import { MODULES } from './routes/modules';
+
+const LoginPage = lazy(() => import('./features/auth/LoginPage'));
+const RegisterPage = lazy(() => import('./features/auth/RegisterPage'));
+const ForgotPasswordPage = lazy(() => import('./features/auth/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(() => import('./features/auth/ResetPasswordPage'));
+const SettingsPage = lazy(() => import('./routes/SettingsPage'));
+
+function ConfigError() {
+  return (
+    <main className="auth-wrap" id="main">
+      <div className="card">
+        <h1>Yapılandırma eksik</h1>
+        <p>
+          <code>VITE_SUPABASE_URL</code> ve <code>VITE_SUPABASE_ANON_KEY</code> ortam değişkenleri tanımlı değil. Kurulum
+          için SETUP_GUIDE.md dosyasına bak.
+        </p>
+      </div>
+    </main>
+  );
+}
+
+export default function App() {
+  if (!isSupabaseConfigured) return <ConfigError />;
+
+  return (
+    <ErrorBoundary>
+      <BrowserRouter>
+        <ToastProvider>
+          <AuthProvider>
+            <ThemeProvider>
+              <Suspense fallback={<Spinner fullPage />}>
+                <Routes>
+                  <Route path="/giris" element={<LoginPage />} />
+                  <Route path="/kayit" element={<RegisterPage />} />
+                  <Route path="/sifre-sifirla" element={<ForgotPasswordPage />} />
+                  <Route path="/yeni-sifre" element={<ResetPasswordPage />} />
+                  <Route element={<ProtectedRoute />}>
+                    <Route element={<AppLayout />}>
+                      <Route index element={<DashboardPage />} />
+                      {MODULES.map((m) => (
+                        <Route key={m.path} path={m.path} element={<PlaceholderPage module={m} />} />
+                      ))}
+                      <Route path="/ayarlar" element={<SettingsPage />} />
+                    </Route>
+                  </Route>
+                  <Route path="/profil" element={<Navigate to="/ayarlar" replace />} />
+                  <Route path="*" element={<NotFoundPage />} />
+                </Routes>
+              </Suspense>
+            </ThemeProvider>
+          </AuthProvider>
+        </ToastProvider>
+      </BrowserRouter>
+    </ErrorBoundary>
+  );
+}
