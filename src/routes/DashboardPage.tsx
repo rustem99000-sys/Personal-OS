@@ -34,7 +34,7 @@ export default function DashboardPage() {
           <Link key={m.path} to={m.path} className="card module-card">
             <span className="module-icon" aria-hidden="true">{m.icon}</span>
             <strong>{m.label}</strong>
-            <span className="muted">Henüz geliştirilmedi · {m.phase}</span>
+            <span className="muted">{m.ready ? 'Kullanıma hazır' : `Henüz geliştirilmedi · ${m.phase}`}</span>
           </Link>
         ))}
       </div>
