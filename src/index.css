@@ -217,3 +217,33 @@ a.agenda-title { color: var(--link); text-decoration: none; }
 .week-day h3 { margin: 0 0 .5rem; font-size: 1rem; }
 .link-btn { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--link); cursor: pointer; min-height: 32px; }
 .cal-note { margin-top: 1rem; font-size: .88rem; }
+
+/* Alışkanlıklar */
+.habit-list, .today-list { list-style: none; margin: 0; padding: 0; }
+.habit { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; margin-bottom: .75rem; }
+.habit-archived { opacity: .8; }
+.habit-stats { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: .6rem 0; }
+.habit-stats strong { font-size: 1.15rem; }
+.habit-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; margin: .5rem 0; }
+.strip-day { min-height: 56px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; display: grid; place-items: center; font: inherit; padding: .2rem 0; }
+.strip-day.is-off { opacity: .5; }
+.strip-day.is-today { border-color: var(--primary); }
+.strip-day.is-done { background: var(--primary); border-color: var(--primary); color: #fff; opacity: 1; }
+.strip-wd { font-size: .7rem; opacity: .85; }
+.strip-num { font-weight: 700; }
+.habit-missed { font-size: .88rem; margin: .25rem 0; }
+.habit-actions { margin-top: .5rem; }
+.today-item { display: flex; align-items: center; gap: .25rem; }
+.habit-detail { border-top: 1px solid var(--border); margin-top: .75rem; padding-top: .75rem; }
+.habit-month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; max-width: 420px; }
+.habit-day { min-height: 44px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.habit-day.is-other { opacity: .45; }
+.habit-day.st-done { background: var(--primary); border-color: var(--primary); color: #fff; }
+.habit-day.st-missed { border-color: var(--danger); color: var(--danger); }
+.habit-day.st-pending { border-color: var(--primary); border-style: dashed; }
+.habit-day.st-off, .habit-day.st-before { background: var(--bg); color: var(--muted); }
+.habit-day.st-future { opacity: .35; cursor: default; }
+.habit-chart { width: 100%; max-width: 420px; height: auto; }
+.weekday-picks { display: flex; flex-wrap: wrap; gap: .4rem; }
+.weekday-pick { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: 0 .7rem; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.weekday-pick input { width: 18px; height: 18px; }

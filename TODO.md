@@ -1,7 +1,7 @@
 # TODO
 
 ## Sıradaki ilk iş
-Görev (2.1) ve takvim (2.2) modüllerini canlıda dene; hata varsa bildir. Sonra 2.3 Alışkanlıklar.
+Alışkanlıkları (2.3) canlıda dene. Sonra Aşama 3'e (eğitim, finans, spor, satranç, notlar, hedefler) geç.
 
 ## Aşama 1 kalanları
 - [ ] Canlıda giriş / kayıt / şifre sıfırlama akışının doğrulanması
@@ -15,7 +15,9 @@ Görev (2.1) ve takvim (2.2) modüllerini canlıda dene; hata varsa bildir. Sonr
 - [ ] 2.1 ek: tekrarlayan görevde alt görevleri sonraki kopyaya taşıma
 - [x] 2.2 Takvim (kod yazıldı, canlıda doğrulanacak)
 - [ ] 2.2 ek: tek tekrarı düzenleme/silme, saat ızgaralı gün görünümü, hatırlatıcılar (Aşama 4)
-- [ ] 2.3 Alışkanlıklar
+- [x] 2.3 Alışkanlıklar (kod yazıldı, canlıda doğrulanacak)
+- [ ] Alt görev listesi için sayfalama (Supabase tek istekte en fazla 1000 satır döndürür; görevler de 1000'de kesilir)
+- [ ] Alışkanlık hatırlatıcıları (Aşama 4)
 
 ## Sonraki aşamalar
 Aşama 3 (eğitim, finans, spor, satranç, notlar, hedefler), Aşama 4 (dashboard, arama, raporlar, bildirimler), Aşama 5 (dışa aktarma, güvenlik, performans, testler), Aşama 6 (Gemini AI), Aşama 7 (son kontrol, dokümantasyon).

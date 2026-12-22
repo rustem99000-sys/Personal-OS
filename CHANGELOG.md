@@ -10,3 +10,6 @@
 - Ortak `TextAreaField` bileşeni, `lib/dates.ts` tarih yardımcıları eklendi.
 - Takvim modülü eklendi (ay/hafta/gün, etkinlikler, tekrar, çakışma tespiti, görevlerin takvimde görünmesi).
 - `lib/zoned.ts` saat dilimi yardımcıları eklendi.
+
+## 2026-12-22
+- Alışkanlık modülü eklendi (günlük/belirli gün/haftalık hedef, seriler, yüzdeler, aylık takvim, grafik, arşivleme).
