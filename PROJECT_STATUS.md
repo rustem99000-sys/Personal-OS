@@ -1,19 +1,26 @@
 # Proje Durumu
 
-Son güncelleme: 2026-12-18
+Son güncelleme: 2026-12-19 (akşam)
 
-## Genel
-- Supabase projesi `personal-os` oluşturuldu; 30 tablo, RLS açık (4 migration uygulandı).
-- RLS testi yalnızca `tasks`/`subtasks` için yapıldı ve geçti. Diğer tablolar henüz tek tek test edilmedi.
-- AI (Gemini) ve yayın/manuel işlemler bilinçli olarak en sona bırakıldı.
+## Altyapı
+- Supabase `personal-os`: 30 tablo, RLS açık (4 migration). RLS davranış testi yalnızca `tasks`/`subtasks` için yapıldı ve geçti.
+- GitHub deposu bağlı, Netlify projesi `personal-os-app-8ee8` (https://personal-os-app-8ee8.netlify.app). Netlify ziyaretçi koruması kapatıldı.
+- Aşama 1 kodu Netlify'da derlendi ve yayında (derleme betiği `tsc` tür denetimini de içerir; deploy "ready").
+- AI (Gemini) bilinçli olarak en sona bırakıldı.
 
-## Aşama 1 (kabuk + kimlik doğrulama): kod yazıldı, DERLENMEDİ, TEST EDİLMEDİ
-Yazılanlar: Vite/React/TS iskeleti, router, korumalı rotalar, kayıt/giriş/çıkış/şifre sıfırlama, ayarlar (profil, tema), uygulama kabuğu (mobil çekmece menü + masaüstü yan menü), ortak UI bileşenleri, 404 ve hata sınırı, yer tutucu modül sayfaları.
-Not: Kod, internetsiz bir ortamda yazıldı. `npm install`, tür denetimi (`tsc`) ve derleme henüz hiç çalıştırılmadı. İlk gerçek derleme Netlify'da yapılacak; hata çıkması olasıdır.
+## Aşama 1 (kabuk + kimlik doğrulama)
+Derleme geçti. Canlıda giriş/kayıt/şifre sıfırlama akışı henüz doğrulanmadı (kullanıcı denemesi gerekir). Supabase Auth URL ayarları kullanıcı tarafından yapıldı.
 
-## Henüz yapılmayanlar (Aşama 1)
-- Otomatik testler (Vitest) yok.
-- Mobil/masaüstü elle kontrolü yapılmadı.
-- Giriş/kayıt akışı gerçek Supabase ile denenmedi.
-- Supabase'de Site URL / Redirect URL ayarı yapılmadı (manuel).
-- GitHub deposu ve Netlify bağlantısı yok (manuel).
+## Aşama 2 – alt aşama 2.1: Görevler (Netlify derlemesi başarılı; canlıda elle denenmedi)
+Not: Netlify'ın ilk denemesi GitHub'dan kod indirirken ağ zaman aşımıyla başarısız oldu (kod hatası değil), yeniden denenince derleme geçti.
+Yapılan: görev ekleme/düzenleme/silme (silmeden önce onay), tamamlama, alt görevler, öncelik, kategori, etiketler, başlangıç/son tarih, tekrar (günlük/haftalık/aylık; tamamlanınca sonraki görev oluşur), arama, kategori/öncelik filtresi, sıralama, görünümler (Açık, Bugün, Geciken, Yaklaşan, Tamamlanan, Tümü).
+Doğrulama: saf mantık (tarih hesapları, filtreler, sıralama, tekrar, form doğrulama) Node ile test edildi, geçti. Arayüz bileşenleri ve Supabase işlemleri henüz çalıştırılmadı.
+Bilinen eksikler: tekrarlayan görevin alt görevleri sonraki kopyaya taşınmıyor; takvim entegrasyonu 2.2'de; testler otomatik test paketine (Vitest) henüz eklenmedi.
+
+## Aşama 2 – alt aşama 2.2: Takvim (kod yazıldı, henüz derlenmedi/canlıda denenmedi)
+Yapılan: ay / hafta / gün görünümleri, etkinlik ekleme-düzenleme-silme (silmeden önce onay), tüm gün ve çok günlü etkinlikler, günlük/haftalık/aylık tekrar (duvar saati ve yaz saati geçişi korunur), saatli etkinlikler arası çakışma tespiti (kayıtta uyarı + gün listesinde "Çakışma" etiketi), vadesi olan görevlerin takvimde görünmesi, profil saat dilimine göre gösterim.
+Doğrulama: saf mantık Node ile test edildi, geçti (saat dilimi dönüşümü, DST, tekrar açılımı, ay sonu kırpma, çok günlü etkinlik, çakışma, form doğrulama). Arayüz ve Supabase işlemleri çalıştırılmadı.
+Bilinen eksikler: tekrarlayan etkinlikte tek bir tekrarı düzenleme/silme yok (tüm seri etkilenir); saat ızgaralı gün görünümü yok (liste biçiminde); hatırlatıcılar yok (Aşama 4, bildirim sistemi); sürükle-bırak yok.
+
+## Sıradaki
+2.3 Alışkanlıklar.

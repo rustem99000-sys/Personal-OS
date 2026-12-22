@@ -4,12 +4,13 @@ export interface ModuleDef {
   icon: string;
   phase: string;
   description: string;
+  ready?: boolean;
 }
 
 // Henüz geliştirilmemiş modüller. Her biri ilgili aşamada gerçek ekranla değiştirilecek.
 export const MODULES: ModuleDef[] = [
-  { path: '/gorevler', label: 'Görevler', icon: '✅', phase: 'Aşama 2', description: 'Görev oluşturma, alt görevler, öncelik, son tarih ve filtreleme.' },
-  { path: '/takvim', label: 'Takvim', icon: '📅', phase: 'Aşama 2', description: 'Günlük, haftalık ve aylık görünüm, etkinlikler ve çakışma tespiti.' },
+  { path: '/gorevler', label: 'Görevler', icon: '✅', phase: 'Aşama 2', description: 'Görev oluşturma, alt görevler, öncelik, son tarih ve filtreleme.', ready: true },
+  { path: '/takvim', label: 'Takvim', icon: '📅', phase: 'Aşama 2', description: 'Günlük, haftalık ve aylık görünüm, etkinlikler ve çakışma tespiti.', ready: true },
   { path: '/aliskanliklar', label: 'Alışkanlıklar', icon: '🔁', phase: 'Aşama 2', description: 'Günlük takip, seriler ve tamamlanma oranları.' },
   { path: '/egitim', label: 'Eğitim (TYT/AYT)', icon: '📚', phase: 'Aşama 3', description: 'Dersler, konular, çalışma oturumları ve deneme netleri.' },
   { path: '/finans', label: 'Finans', icon: '💰', phase: 'Aşama 3', description: 'Gelir, gider, bütçe ve birikim hedefleri.' },

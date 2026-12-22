@@ -18,6 +18,8 @@ const RegisterPage = lazy(() => import('./features/auth/RegisterPage'));
 const ForgotPasswordPage = lazy(() => import('./features/auth/ForgotPasswordPage'));
 const ResetPasswordPage = lazy(() => import('./features/auth/ResetPasswordPage'));
 const SettingsPage = lazy(() => import('./routes/SettingsPage'));
+const TasksPage = lazy(() => import('./features/tasks/TasksPage'));
+const CalendarPage = lazy(() => import('./features/calendar/CalendarPage'));
 
 function ConfigError() {
   return (
@@ -51,9 +53,11 @@ export default function App() {
                   <Route element={<ProtectedRoute />}>
                     <Route element={<AppLayout />}>
                       <Route index element={<DashboardPage />} />
-                      {MODULES.map((m) => (
+                      {MODULES.filter((m) => !m.ready).map((m) => (
                         <Route key={m.path} path={m.path} element={<PlaceholderPage module={m} />} />
                       ))}
+                      <Route path="/gorevler" element={<TasksPage />} />
+                      <Route path="/takvim" element={<CalendarPage />} />
                       <Route path="/ayarlar" element={<SettingsPage />} />
                     </Route>
                   </Route>
