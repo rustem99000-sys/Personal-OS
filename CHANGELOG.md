@@ -13,3 +13,20 @@
 
 ## 2026-12-22
 - Alışkanlık modülü eklendi (günlük/belirli gün/haftalık hedef, seriler, yüzdeler, aylık takvim, grafik, arşivleme).
+
+## 2026-12-23
+- Eğitim modülü (dersler, konular, kronometre, çalışma geçmişi) eklendi.
+- Migration 005: konu son çalışma tetikleyicisi, save_exam fonksiyonu, education_goals sütunu.
+- Görev ve alt görev listeleri sayfalamaya geçirildi.
+- Hata mesajlarında benzersizlik (23505) ve yabancı anahtar (23503) hataları Türkçeleştirildi.
+
+## 2026-12-24
+- Eğitim: denemeler (TYT/AYT), net grafiği, ders bazlı gelişim analizi, Özet sekmesi, eğitim hedefleri, 7 günlük çalışma grafiği.
+- `scripts/check_imports.py` eklendi (derleyici olmadan import/export tutarlılık denetimi).
+- Finans modülü eklendi (işlemler, kategoriler, tekrarlayan işlemler, bütçe, aylık/yıllık rapor, birikim hedefleri). Migration 006.
+- Spor modülü eklendi (egzersizler, programlar, antrenman kaydı, ilerleme). Migration 007 (`save_workout`).
+- Satranç modülü eklendi (maçlar, rating grafiği, açılışlar, hedefler).
+
+## 2026-12-25
+- Notlar ve günlük modülü eklendi.
+- Hedefler ve projeler modülü eklendi; görevlere hedef/proje bağlantısı, takvimde hedef bitiş tarihleri.

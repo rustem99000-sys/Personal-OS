@@ -18,6 +18,9 @@ export function authErrorMessage(error: unknown): string {
 }
 
 export function dataErrorMessage(error: unknown): string {
+  const code = (error as { code?: string } | null)?.code;
+  if (code === '23505') return 'Bu adla zaten bir kayıt var.';
+  if (code === '23503') return 'Bağlı bir kayıt bulunamadı. Sayfayı yenileyip tekrar dene.';
   if (error instanceof TypeError) return 'Sunucuya bağlanılamadı. İnternet bağlantını kontrol et.';
   return 'İşlem tamamlanamadı. Lütfen tekrar dene.';
 }
