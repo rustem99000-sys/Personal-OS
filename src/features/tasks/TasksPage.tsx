@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { dataErrorMessage } from '../../lib/errors';
 import { todayISO } from '../../lib/dates';
 import { Button } from '../../ui/Button';
@@ -8,6 +8,8 @@ import { SelectField } from '../../ui/Field';
 import { Spinner } from '../../ui/Spinner';
 import { useToast } from '../../ui/Toast';
 import { useProfile } from '../profile/useProfile';
+import { listGoals, listProjects } from '../goals/goalRepository';
+import type { Goal, Project } from '../goals/types';
 import { TaskForm } from './TaskForm';
 import { TaskItem } from './TaskItem';
 import { VIEW_LABELS, matchesQuery, matchesView, sortTasks } from './taskFilters';
@@ -33,6 +35,21 @@ export default function TasksPage() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const formRef = useRef<HTMLDivElement>(null);
+  const [links, setLinks] = useState<{ goals: Goal[]; projects: Project[] }>({ goals: [], projects: [] });
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([listGoals(), listProjects()])
+      .then(([goals, projects]) => {
+        if (active) setLinks({ goals, projects });
+      })
+      .catch(() => {
+        /* bağlantı seçenekleri alınamazsa görevler yine de çalışır */
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const categories = useMemo(
     () => Array.from(new Set(tasks.map((t) => t.category).filter((c): c is string => !!c))).sort((a, b) => a.localeCompare(b, 'tr')),
@@ -130,7 +147,7 @@ export default function TasksPage() {
       {editing && (
         <div ref={formRef}>
           <Card title={editing === 'new' ? 'Yeni görev' : 'Görevi düzenle'}>
-            <TaskForm key={editing === 'new' ? 'new' : editing.id} initial={editing === 'new' ? undefined : editing} onSubmit={handleSave} onCancel={() => setEditing(null)} />
+            <TaskForm key={editing === 'new' ? 'new' : editing.id} initial={editing === 'new' ? undefined : editing} goals={links.goals} projects={links.projects} onSubmit={handleSave} onCancel={() => setEditing(null)} />
           </Card>
         </div>
       )}
@@ -192,6 +209,8 @@ export default function TasksPage() {
                   task={task}
                   subtasks={subtasksByTask.get(task.id) ?? []}
                   today={today}
+                  goalName={links.goals.find((g) => g.id === task.goal_id)?.title}
+                  projectName={links.projects.find((p) => p.id === task.project_id)?.name}
                   busy={busyId === task.id}
                   expanded={expandedId === task.id}
                   onExpand={() => setExpandedId((cur) => (cur === task.id ? null : task.id))}

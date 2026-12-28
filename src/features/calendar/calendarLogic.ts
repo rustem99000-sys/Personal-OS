@@ -1,11 +1,12 @@
 import { addDays, addMonths, daysBetween, isRecurrence } from '../../lib/dates';
 import { utcToZoned, zonedTimeToUtc } from '../../lib/zoned';
+import type { Goal } from '../goals/types';
 import type { Task } from '../tasks/types';
 import type { CalendarEvent } from './types';
 
 export interface CalendarItem {
   key: string;
-  kind: 'event' | 'task';
+  kind: 'event' | 'task' | 'goal';
   id: string;
   title: string;
   start: number;
@@ -72,6 +73,27 @@ export function taskItems(tasks: Task[], tz: string): CalendarItem[] {
       allDay: true,
       category: t.category,
       done: t.completed_at !== null,
+      recurring: false,
+    });
+  }
+  return out;
+}
+
+/** Bitiş tarihi olan hedefleri takvimde tüm gün öğesi olarak gösterir. */
+export function goalItems(goals: Goal[], tz: string): CalendarItem[] {
+  const out: CalendarItem[] = [];
+  for (const g of goals) {
+    if (!g.end_date) continue;
+    out.push({
+      key: `goal:${g.id}`,
+      kind: 'goal',
+      id: g.id,
+      title: g.title,
+      start: zonedTimeToUtc(g.end_date, '00:00', tz),
+      end: zonedTimeToUtc(addDays(g.end_date, 1), '00:00', tz),
+      allDay: true,
+      category: g.category,
+      done: g.completed_at !== null,
       recurring: false,
     });
   }

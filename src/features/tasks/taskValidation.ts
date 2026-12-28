@@ -10,6 +10,8 @@ export interface TaskFormValues {
   dueDate: string;
   recurrence: string;
   tags: string;
+  goalId: string;
+  projectId: string;
 }
 
 export interface TaskFormErrors {
@@ -69,6 +71,8 @@ export function validateTaskForm(v: TaskFormValues): { errors: TaskFormErrors; i
       start_date: v.startDate || null,
       due_date: v.dueDate || null,
       recurrence_rule: v.recurrence || null,
+      goal_id: v.goalId || null,
+      project_id: v.projectId || null,
     },
   };
 }

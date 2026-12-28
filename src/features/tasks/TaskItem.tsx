@@ -9,6 +9,8 @@ interface Props {
   task: Task;
   subtasks: Subtask[];
   today: string;
+  goalName?: string;
+  projectName?: string;
   busy: boolean;
   expanded: boolean;
   onExpand: () => void;
@@ -21,7 +23,7 @@ interface Props {
 }
 
 export function TaskItem({
-  task, subtasks, today, busy, expanded, onExpand, onToggle, onEdit, onDelete, onAddSubtask, onToggleSubtask, onDeleteSubtask,
+  task, subtasks, today, goalName, projectName, busy, expanded, onExpand, onToggle, onEdit, onDelete, onAddSubtask, onToggleSubtask, onDeleteSubtask,
 }: Props) {
   const [newSub, setNewSub] = useState('');
   const [subBusy, setSubBusy] = useState(false);
@@ -71,6 +73,8 @@ export function TaskItem({
             <span className={`badge badge-p${task.priority}`}>{PRIORITY_LABELS[task.priority] ?? task.priority}</span>
             {task.due_date && <span className={overdue ? 'badge badge-overdue' : 'badge'}>{overdue ? 'Gecikti: ' : 'Son: '}{formatDate(task.due_date)}</span>}
             {task.category && <span className="badge">{task.category}</span>}
+            {goalName && <span className="badge">Hedef: {goalName}</span>}
+            {projectName && <span className="badge">Proje: {projectName}</span>}
             {isRecurrence(task.recurrence_rule) && <span className="badge">{RECURRENCE_LABELS[task.recurrence_rule]}</span>}
             {subtasks.length > 0 && <span className="badge">{doneSubs}/{subtasks.length} alt görev</span>}
             {task.tags.map((tag) => <span key={tag} className="badge badge-tag">#{tag}</span>)}

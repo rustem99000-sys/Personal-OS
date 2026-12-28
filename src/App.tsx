@@ -21,6 +21,12 @@ const SettingsPage = lazy(() => import('./routes/SettingsPage'));
 const TasksPage = lazy(() => import('./features/tasks/TasksPage'));
 const CalendarPage = lazy(() => import('./features/calendar/CalendarPage'));
 const HabitsPage = lazy(() => import('./features/habits/HabitsPage'));
+const EducationPage = lazy(() => import('./features/education/EducationPage'));
+const FinancePage = lazy(() => import('./features/finance/FinancePage'));
+const SportPage = lazy(() => import('./features/sport/SportPage'));
+const ChessPage = lazy(() => import('./features/chess/ChessPage'));
+const GoalsPage = lazy(() => import('./features/goals/GoalsPage'));
+const NotesPage = lazy(() => import('./features/notes/NotesPage'));
 
 function ConfigError() {
   return (
@@ -60,6 +66,12 @@ export default function App() {
                       <Route path="/gorevler" element={<TasksPage />} />
                       <Route path="/takvim" element={<CalendarPage />} />
                       <Route path="/aliskanliklar" element={<HabitsPage />} />
+                      <Route path="/egitim" element={<EducationPage />} />
+                      <Route path="/finans" element={<FinancePage />} />
+                      <Route path="/spor" element={<SportPage />} />
+                      <Route path="/satranc" element={<ChessPage />} />
+                      <Route path="/hedefler" element={<GoalsPage />} />
+                      <Route path="/notlar" element={<NotesPage />} />
                       <Route path="/ayarlar" element={<SettingsPage />} />
                     </Route>
                   </Route>

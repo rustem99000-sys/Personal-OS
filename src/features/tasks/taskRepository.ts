@@ -1,18 +1,15 @@
+import { fetchAllPages } from '../../lib/paging';
 import { supabase } from '../../lib/supabase';
 import type { Subtask, Task, TaskInput } from './types';
 
 const TASK_COLUMNS =
-  'id, user_id, title, description, category, priority, tags, start_date, due_date, recurrence_rule, completed_at, created_at, updated_at';
+  'id, user_id, title, description, category, priority, tags, start_date, due_date, recurrence_rule, goal_id, project_id, completed_at, created_at, updated_at';
 const SUBTASK_COLUMNS = 'id, task_id, user_id, title, completed_at, position';
 
 export async function listTasks(): Promise<Task[]> {
-  const { data, error } = await supabase
-    .from('tasks')
-    .select(TASK_COLUMNS)
-    .order('created_at', { ascending: false })
-    .limit(1000);
-  if (error) throw error;
-  return (data ?? []) as Task[];
+  return fetchAllPages<Task>((from, to) =>
+    supabase.from('tasks').select(TASK_COLUMNS).order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to),
+  );
 }
 
 export async function createTask(userId: string, input: TaskInput): Promise<Task> {
@@ -51,13 +48,9 @@ export async function deleteTask(id: string): Promise<void> {
 }
 
 export async function listSubtasks(): Promise<Subtask[]> {
-  const { data, error } = await supabase
-    .from('subtasks')
-    .select(SUBTASK_COLUMNS)
-    .order('position', { ascending: true })
-    .limit(5000);
-  if (error) throw error;
-  return (data ?? []) as Subtask[];
+  return fetchAllPages<Subtask>((from, to) =>
+    supabase.from('subtasks').select(SUBTASK_COLUMNS).order('position', { ascending: true }).order('id', { ascending: true }).range(from, to),
+  );
 }
 
 export async function addSubtask(userId: string, taskId: string, title: string, position: number): Promise<Subtask> {

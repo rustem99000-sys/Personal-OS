@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../auth/AuthContext';
 import { dataErrorMessage } from '../../lib/errors';
+import { listGoals } from '../goals/goalRepository';
+import type { Goal } from '../goals/types';
 import { listTasks } from '../tasks/taskRepository';
 import type { Task } from '../tasks/types';
 import * as repo from './eventRepository';
@@ -11,6 +13,7 @@ export function useCalendarData() {
   const userId = user?.id;
   const [events, setEvents] = useState<CalendarEvent[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [goals, setGoals] = useState<Goal[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -22,9 +25,10 @@ export function useCalendarData() {
     setLoading(true);
     setError(null);
     try {
-      const [e, t] = await Promise.all([repo.listEvents(), listTasks()]);
+      const [e, t, g] = await Promise.all([repo.listEvents(), listTasks(), listGoals()]);
       setEvents(e);
       setTasks(t);
+      setGoals(g);
     } catch (err) {
       setError(dataErrorMessage(err));
     } finally {
@@ -55,5 +59,5 @@ export function useCalendarData() {
     setEvents((prev) => prev.filter((e) => e.id !== id));
   }, []);
 
-  return { events, tasks, loading, error, reload: load, create, update, remove };
+  return { events, tasks, goals, loading, error, reload: load, create, update, remove };
 }

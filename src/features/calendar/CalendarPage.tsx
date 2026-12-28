@@ -11,7 +11,7 @@ import { useProfile } from '../profile/useProfile';
 import { EventForm } from './EventForm';
 import {
   conflictKeys, dayBounds, expandEvent, findEventConflicts, formatDayTitle, formatMonthTitle, formatShortDay,
-  formatTime, itemsOnDay, mondayOf, monthGrid, taskItems,
+  formatTime, goalItems, itemsOnDay, mondayOf, monthGrid, taskItems,
 } from './calendarLogic';
 import type { CalendarItem } from './calendarLogic';
 import type { CalendarEvent, EventInput } from './types';
@@ -34,6 +34,8 @@ function DayList({ items, date, tz, onOpen }: { items: CalendarItem[]; date: str
           <span className="agenda-time">{it.allDay ? 'Tüm gün' : `${formatTime(it.start, tz)}–${formatTime(it.end, tz)}`}</span>
           {it.kind === 'event' ? (
             <button type="button" className="agenda-title" onClick={() => onOpen(it.id)}>{it.title}</button>
+          ) : it.kind === 'goal' ? (
+            <Link className="agenda-title" to="/hedefler">Hedef bitişi: {it.title}</Link>
           ) : (
             <Link className="agenda-title" to="/gorevler">Görev: {it.title}</Link>
           )}
@@ -51,7 +53,7 @@ export default function CalendarPage() {
   const tz = safeTimeZone(profile?.timezone);
   const today = todayISO(tz);
   const toast = useToast();
-  const { events, tasks, loading, error, reload, create, update, remove } = useCalendarData();
+  const { events, tasks, goals, loading, error, reload, create, update, remove } = useCalendarData();
 
   const [view, setView] = useState<View>('month');
   const [anchor, setAnchor] = useState<string | null>(null);
@@ -69,8 +71,8 @@ export default function CalendarPage() {
   }, [view, grid, monday, date, tz]);
 
   const items = useMemo(
-    () => [...events.flatMap((ev) => expandEvent(ev, rangeFrom, rangeTo, tz)), ...taskItems(tasks, tz)],
-    [events, tasks, rangeFrom, rangeTo, tz],
+    () => [...events.flatMap((ev) => expandEvent(ev, rangeFrom, rangeTo, tz)), ...taskItems(tasks, tz), ...goalItems(goals, tz)],
+    [events, tasks, goals, rangeFrom, rangeTo, tz],
   );
 
   const title =
@@ -226,7 +228,7 @@ export default function CalendarPage() {
             </Card>
           )}
 
-          <p className="muted cal-note">Vadesi olan görevler takvimde tüm gün öğesi olarak görünür. Hatırlatıcılar bildirim sistemi geliştirildiğinde (Aşama 4) eklenecek.</p>
+          <p className="muted cal-note">Vadesi olan görevler ve bitiş tarihi olan hedefler takvimde tüm gün öğesi olarak görünür. Hatırlatıcılar bildirim sistemi geliştirildiğinde (Aşama 4) eklenecek.</p>
         </>
       )}
     </>
